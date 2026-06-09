@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> for my baby </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(circle at top,#1e3a8a 0%,#0f172a 40%,#020617 100%);
+    color:white;
+    min-height:100vh;
+    text-transform:lowercase;
+    overflow-x:hidden;
+    overflow-y:auto;
+
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:.2;
+    }
+}
+ .page{
+    width:100%;
+    min-height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:25px;
+}
+
+
+.active{
+    display:flex;
+}
+
+.glass{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:28px;
+    padding:40px;
+    max-width:800px;
+    width:90%;
+    box-shadow:0 10px 40px rgba(0,0,0,.25);
+}
+
+h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:3rem;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    opacity:.8;
+    font-size:.95rem;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    cursor:pointer;
+    border-radius:30px;
+    padding:14px 28px;
+    font-size:15px;
+    background:#7dd3fc;
+    color:#082f49;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+#typewriter{
+    min-height:150px;
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+.letter{
+    line-height:2;
+    text-align:left;
+}
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    margin:0;
+    z-index:99;
+}
+
+.secret{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    cursor:pointer;
+    font-size:22px;
+    opacity:.7;
+}
+
+.secret:hover{
+    opacity:1;
+}
+
+.heart-wrapper{
+    margin-top:40px;
+    opacity:0;
+    transition:all 1.8s ease;
+    transform:translateY(20px);
+    pointer-events:none;
+}
+
+.heart-wrapper.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.final-heart{
+    font-size:120px;
+    animation:glow 2.5s ease-in-out infinite;
+}
+
+@keyframes glow{
+    0%,100%{
+        transform:scale(1);
+        filter:drop-shadow(0 0 10px #7dd3fc);
+    }
+
+    50%{
+        transform:scale(1.12);
+        filter:drop-shadow(0 0 30px #7dd3fc);
+    }
+}
+
+.final-text{
+    margin-top:70px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem;
+}
+
+.signature{
+    margin-top:25px;
+    opacity:.8;
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<audio id="bgMusic" loop>
+    <source src="It Might Be You.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<div class="page active" id="page1">
+    <div class="glass">
+        <h1>for my favorite person</h1>
+        <p class="subtitle">made from countless thoughts about you</p>
+        <button onclick="nextPage(2)">open letter</button>
+    </div>
+</div>
+
+<div class="page" id="page2">
+    <div class="glass">
+        <div id="typewriter"></div>
+        <button id="continueBtn" style="display:none" onclick="nextPage(3)">
+            continue
+        </button>
+    </div>
+</div>
+
+<div class="page" id="page3">
+    <div class="glass">
+
+        <div class="letter">
+            <h2 style="margin-bottom:20px;">dear baby,</h2>
+
+            <p>
+                i know i'm not always good with words.
+                <br><br>
+
+                there are days when i overthink, days when i get anxious,
+                and days when i struggle to explain what's in my heart.
+                <br><br>
+
+                but if there's one thing i'm always sure of, it's you.
+                <br><br>
+
+                thank you for being here.
+                <br><br>
+
+                thank you for your patience, your love,
+                and every little moment you've shared with me.
+                <br><br>
+
+                you make ordinary days feel special.
+                <br>
+
+                you make me feel understood.
+                <br>
+
+                you make me feel at home.
+                <br><br>
+
+                and if you ever wonder what i want,
+                it's simple.
+                <br><br>
+
+                i want more days with you.
+                <br>
+
+                more memories with you.
+                <br>
+
+                more moments where i get to call you mine.
+                <br><br>
+
+                i love you.
+                <br>
+
+                always.
+            </p>
+
+            <div class="signature">
+                — justin
+            </div>
+        </div>
+
+        <button onclick="showHeart()">one last click</button>
+
+      <div class="heart-wrapper" id="heartSection">
+    <div class="final-heart">💙</div>
+
+    <div class="final-text">
+        in every lifetime,<br>
+        i'd still find my way back to you.
+    </div>
+</div> 
+
+    </div>
+</div>
+
+<div class="secret" onclick="secretNote()">⭐</div>
+
+<script>
+for(let i=0;i<120;i++){
+    const star=document.createElement('div');
+    star.classList.add('star');
+    star.style.left=Math.random()*100+'%';
+    star.style.top=Math.random()*100+'%';
+    star.style.animationDelay=Math.random()*3+'s';
+    document.getElementById('stars').appendChild(star);
+}
+
+function nextPage(page){
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+
+    document.getElementById('page'+page).classList.add('active');
+
+    if(page===2){
+        startTypewriter();
+    }
+}
+
+const text=`out of all the people i could have met, life somehow led me to you.
+
+and no matter how many times i think about it, i'll always be grateful for that.`;
+
+let i=0;
+let started=false;
+
+function startTypewriter(){
+    if(started) return;
+
+    started=true;
+
+    const target=document.getElementById("typewriter");
+
+    const timer=setInterval(()=>{
+
+        target.innerHTML+=text.charAt(i).replace(/\n/g,"<br>");
+
+        i++;
+
+        if(i>=text.length){
+            clearInterval(timer);
+            document.getElementById("continueBtn").style.display="inline-block";
+        }
+
+    },35);
+}
+
+function showHeart(){
+    document
+    .getElementById('heartSection')
+    .classList.add('show');
+}
+
+const music=document.getElementById("bgMusic");
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+
+function secretNote(){
+    alert("you found a hidden note.\n\nthank you for choosing me every day. 💙");
+}
+</script>
+
+</body>
+</html>
